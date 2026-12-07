@@ -237,7 +237,7 @@ SUBMITTED → AI_ANALYSIS → ROUTED → ASSIGNED → IN_PROGRESS → AWAITING_C
             <div className="p-3.5 bg-slate-100 dark:bg-brand-deepCharcoal border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full overflow-hidden border border-amber-500/50 flex items-center justify-center bg-slate-900 shadow-sm shrink-0">
-                  <img src="/assets/nagarsetu-icon.png" alt="NagarSetu AI" className="w-full h-full object-contain" />
+                  <img src="./assets/nagarsetu-icon.png" alt="NagarSetu AI" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 font-sans tracking-wide">

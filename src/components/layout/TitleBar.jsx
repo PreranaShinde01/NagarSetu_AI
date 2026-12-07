@@ -25,7 +25,7 @@ export default function TitleBar() {
       {/* Draggable Title Region */}
       <div className="flex items-center gap-3 flex-1 h-full cursor-default" style={{ WebkitAppRegion: 'drag' }}>
         <div className="flex items-center gap-2">
-          <img src="/assets/nagarsetu-icon.png" alt="NagarSetu" className="w-5 h-5 rounded-full object-contain" />
+          <img src="./assets/nagarsetu-icon.png" alt="NagarSetu" className="w-5 h-5 rounded-full object-contain" />
           <span className="text-xs font-bold tracking-wider text-slate-100 font-sans">
             NAGAR<span className="text-brand-amber">SETU</span> AI
           </span>

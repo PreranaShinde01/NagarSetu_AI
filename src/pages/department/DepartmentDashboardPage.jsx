@@ -82,23 +82,33 @@ export default function DepartmentDashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
           <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">ACTIVE WORK ORDERS</span>
-          <span className="text-xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">28</span>
+          <span className="text-xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">
+            {workOrders.filter((w) => !['VERIFIED', 'CANCELLED'].includes(w.status)).length}
+          </span>
         </div>
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-rose-200 dark:border-rose-500/30 shadow-sm transition-colors">
           <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">P1 ISSUES</span>
-          <span className="text-xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">4</span>
+          <span className="text-xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">
+            {workOrders.filter((w) => w.priority === 'P1').length}
+          </span>
         </div>
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-amber-200 dark:border-amber-400/30 shadow-sm transition-colors">
-          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">SLA AT RISK</span>
-          <span className="text-xl font-extrabold text-amber-600 dark:text-amber-300 font-mono mt-1 block">7</span>
+          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">PENDING AUDIT</span>
+          <span className="text-xl font-extrabold text-amber-600 dark:text-amber-300 font-mono mt-1 block">
+            {workOrders.filter((w) => w.status === 'COMPLETED' || w.verificationStatus === 'PENDING_SUPERVISOR').length}
+          </span>
         </div>
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-cyan-200 dark:border-cyan-500/30 shadow-sm transition-colors">
-          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">WORKERS ACTIVE</span>
-          <span className="text-xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono mt-1 block">16</span>
+          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">IN PROGRESS</span>
+          <span className="text-xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono mt-1 block">
+            {workOrders.filter((w) => w.status === 'IN_PROGRESS').length}
+          </span>
         </div>
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-emerald-200 dark:border-emerald-500/30 shadow-sm transition-colors">
-          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">COMPLETED TODAY</span>
-          <span className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">31</span>
+          <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">VERIFIED</span>
+          <span className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
+            {workOrders.filter((w) => w.status === 'VERIFIED').length}
+          </span>
         </div>
         <div className="p-3.5 rounded-xl bg-white dark:bg-brand-charcoal border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
           <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">AVG RESOLUTION</span>

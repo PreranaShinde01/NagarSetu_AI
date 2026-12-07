@@ -71,13 +71,16 @@ export default function WorkOrdersPage() {
         setWorkOrders(mapped);
         return;
       }
+
+      const citySpecificOrders = getWorkOrdersForMunicipality(activeMunicipality.id);
+      setWorkOrders(citySpecificOrders);
     } catch (err) {
       console.warn('Backend work order fetch fallback:', err.message);
+      const citySpecificOrders = getWorkOrdersForMunicipality(activeMunicipality.id);
+      setWorkOrders(citySpecificOrders);
+    } finally {
+      setIsLoading(false);
     }
-
-    const citySpecificOrders = getWorkOrdersForMunicipality(activeMunicipality.id);
-    setWorkOrders(citySpecificOrders);
-    setIsLoading(false);
   };
 
   const filteredOrders = workOrders.filter((wo) => {

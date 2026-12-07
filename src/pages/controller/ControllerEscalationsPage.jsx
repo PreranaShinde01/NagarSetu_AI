@@ -91,24 +91,32 @@ export default function ControllerEscalationsPage() {
       {/* Telemetry Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-rose-200 dark:border-rose-500/30 shadow-sm transition-colors">
-          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">CRITICAL ESCALATIONS</span>
-          <span className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">11</span>
+          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">ACTIVE ESCALATIONS</span>
+          <span className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">
+            {escalations.filter((e) => e.status === 'ACTIVE').length}
+          </span>
           <span className="text-[10px] text-slate-500 font-mono">Immediate Action Required</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-amber-200 dark:border-amber-500/30 shadow-sm transition-colors">
           <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">SLA BREACHED</span>
-          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">19</span>
+          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">
+            {escalations.filter((e) => e.trigger === 'SLA_BREACH').length}
+          </span>
           <span className="text-[10px] text-slate-500 font-mono">Overdue Threshold</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-cyan-200 dark:border-cyan-500/30 shadow-sm transition-colors">
-          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">REASSIGNMENT REQUIRED</span>
-          <span className="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono mt-1 block">6</span>
-          <span className="text-[10px] text-slate-500 font-mono font-bold">Unassigned Senior Units</span>
+          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">REASSIGNED</span>
+          <span className="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono mt-1 block">
+            {escalations.filter((e) => e.status === 'REASSIGNED').length}
+          </span>
+          <span className="text-[10px] text-slate-500 font-mono font-bold">Senior Units Dispatched</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-purple-200 dark:border-purple-500/30 shadow-sm transition-colors">
-          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">REPEATED COMPLAINTS</span>
-          <span className="text-2xl font-extrabold text-purple-600 dark:text-purple-400 font-mono mt-1 block">4</span>
-          <span className="text-[10px] text-slate-500 font-mono">Reopened &gt; 2 Times</span>
+          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase block">REOPENED / IMPACT</span>
+          <span className="text-2xl font-extrabold text-purple-600 dark:text-purple-400 font-mono mt-1 block">
+            {escalations.filter((e) => e.trigger !== 'SLA_BREACH').length}
+          </span>
+          <span className="text-[10px] text-slate-500 font-mono">Citizen Impact / Rework</span>
         </div>
       </div>
 

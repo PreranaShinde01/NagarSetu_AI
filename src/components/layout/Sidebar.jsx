@@ -134,7 +134,7 @@ export default function Sidebar({ isCollapsed, toggleCollapsed, isMobileOpen, on
         <div className="p-4 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
           {!isCollapsed ? (
             <div className="flex items-center gap-3">
-              <img src="/assets/nagarsetu-icon.png" alt="NagarSetu" className="w-8 h-8 rounded-full object-contain drop-shadow-sm" />
+              <img src="./assets/nagarsetu-icon.png" alt="NagarSetu" className="w-8 h-8 rounded-full object-contain drop-shadow-sm" />
               <div>
                 <h1 className="text-sm font-extrabold tracking-wide text-slate-900 dark:text-slate-100 font-sans">
                   NAGAR<span className="text-amber-500">SETU</span> AI
@@ -146,7 +146,7 @@ export default function Sidebar({ isCollapsed, toggleCollapsed, isMobileOpen, on
             </div>
           ) : (
             <div className="mx-auto">
-              <img src="/assets/nagarsetu-icon.png" alt="NagarSetu" className="w-7 h-7 rounded-full object-contain" />
+              <img src="./assets/nagarsetu-icon.png" alt="NagarSetu" className="w-7 h-7 rounded-full object-contain" />
             </div>
           )}
 

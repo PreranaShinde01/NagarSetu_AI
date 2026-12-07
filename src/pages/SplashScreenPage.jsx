@@ -66,7 +66,7 @@ export default function SplashScreenPage() {
             animate={{ rotate: 360 }}
             transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
           />
-          <img src="/assets/nagarsetu-logo.png" alt="NagarSetu AI" className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(245,158,11,0.35)]" />
+          <img src="./assets/nagarsetu-logo.png" alt="NagarSetu AI" className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(245,158,11,0.35)]" />
         </div>
 
         <h1 className="text-2xl font-extrabold text-slate-100 tracking-wider">

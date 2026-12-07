@@ -1,19 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { complaintService } from '../../services/api/complaintService';
 import { useAuth } from '../../context/AuthContext';
+import { useMunicipality } from '../../context/MunicipalityContext';
 import { Building2, AlertTriangle, Users, CheckCircle2, Clock, MapPin, Eye, RefreshCw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function WardDashboardPage() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { activeMunicipality } = useMunicipality();
   const [complaints, setComplaints] = useState([]);
+  const [selectedPrabhag, setSelectedPrabhag] = useState('ALL');
   const [loading, setLoading] = useState(true);
 
   const loadWardData = async () => {
     setLoading(true);
     try {
-      const res = await complaintService.getComplaints({ wardId: currentUser?.wardId, limit: 25 });
+      const params = { limit: 50 };
+      if (selectedPrabhag !== 'ALL') {
+        params.wardId = selectedPrabhag;
+      }
+      const res = await complaintService.getComplaints(params);
       if (res.data?.items) setComplaints(res.data.items);
       else if (Array.isArray(res.data)) setComplaints(res.data);
     } catch (err) {
@@ -25,10 +32,11 @@ export default function WardDashboardPage() {
 
   useEffect(() => {
     loadWardData();
-  }, [currentUser]);
+  }, [currentUser, selectedPrabhag]);
 
   const activeCount = complaints.filter(c => !['CLOSED', 'REJECTED'].includes(c.status)).length;
   const criticalCount = complaints.filter(c => c.severity === 'CRITICAL' || c.priority === 'P1').length;
+  const slaRiskCount = complaints.filter(c => ['AT_RISK', 'BREACHED', 'CRITICAL'].includes(c.sla?.state)).length;
 
   return (
     <div className="space-y-6">
@@ -49,16 +57,23 @@ export default function WardDashboardPage() {
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-mono mt-0.5">
-                Ward Officer & Ward Member localized operational oversight portal.
+                Ward Officer & Ward Member localized operational oversight portal ({currentUser?.name || 'Prabhag Desk'}).
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-mono text-xs font-bold rounded-lg">
-            LOCAL PRABHAG SCOPE
-          </span>
+        <div className="flex items-center gap-3 flex-wrap">
+          <select
+            value={selectedPrabhag}
+            onChange={(e) => setSelectedPrabhag(e.target.value)}
+            className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-amber-400 font-mono text-xs font-bold rounded-lg px-3 py-1.5 outline-none"
+          >
+            <option value="ALL">All IMC Prabhags (1–12)</option>
+            {(activeMunicipality?.wards || []).map((w) => (
+              <option key={w.id} value={w.id}>{w.name}</option>
+            ))}
+          </select>
           <button
             onClick={loadWardData}
             disabled={loading}
@@ -73,15 +88,15 @@ export default function WardDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
           <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">ACTIVE COMPLAINTS</span>
-          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">{activeCount || 42}</span>
+          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono mt-1 block">{activeCount}</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-rose-200 dark:border-rose-500/30 shadow-sm transition-colors">
           <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">CRITICAL ISSUES</span>
-          <span className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">{criticalCount || 4}</span>
+          <span className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono mt-1 block">{criticalCount}</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-amber-200 dark:border-amber-400/30 shadow-sm transition-colors">
-          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">SLA RISK</span>
-          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-300 font-mono mt-1 block">8</span>
+          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">SLA RISK / BREACHED</span>
+          <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-300 font-mono mt-1 block">{slaRiskCount}</span>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-brand-charcoal border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
           <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase block font-semibold">FIELD WORKERS</span>
@@ -91,8 +106,8 @@ export default function WardDashboardPage() {
 
       {/* Ward Complaints Table */}
       <div className="bg-white dark:bg-brand-charcoal rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl overflow-hidden transition-colors">
-        <div className="p-5 border-b border-slate-200 dark:border-slate-800">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase font-mono">Ward Complaints Queue</h2>
+        <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase font-mono">Ward Complaints Queue ({complaints.length})</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
@@ -100,6 +115,7 @@ export default function WardDashboardPage() {
               <tr>
                 <th className="p-3.5">COMPLAINT ID</th>
                 <th className="p-3.5">TITLE / CATEGORY</th>
+                <th className="p-3.5">PRABHAG / WARD</th>
                 <th className="p-3.5">PRIORITY</th>
                 <th className="p-3.5">STATUS</th>
                 <th className="p-3.5">ACTION</th>
@@ -108,7 +124,7 @@ export default function WardDashboardPage() {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
               {complaints.length === 0 && !loading ? (
                 <tr>
-                  <td colSpan="5" className="p-8 text-center text-slate-500 font-sans">
+                  <td colSpan="6" className="p-8 text-center text-slate-500 font-sans">
                     No active complaints in this Prabhag.
                   </td>
                 </tr>
@@ -116,9 +132,17 @@ export default function WardDashboardPage() {
                 complaints.map((item) => (
                   <tr key={item._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="p-3.5 text-amber-600 dark:text-amber-400 font-bold whitespace-nowrap">{item.complaintId}</td>
-                    <td className="p-3.5 font-semibold text-slate-900 dark:text-slate-200">{item.title}</td>
+                    <td className="p-3.5">
+                      <div className="font-sans font-semibold text-slate-900 dark:text-slate-200">{item.title}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">{item.category}</div>
+                    </td>
+                    <td className="p-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">{item.wardId?.name || 'Prabhag Area'}</td>
                     <td className="p-3.5 whitespace-nowrap">
-                      <span className="px-2 py-0.5 bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded font-bold border border-amber-200 dark:border-amber-500/40">
+                      <span className={`px-2 py-0.5 rounded font-bold border ${
+                        item.priority === 'P1'
+                          ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/40'
+                          : 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/40'
+                      }`}>
                         {item.priority}
                       </span>
                     </td>

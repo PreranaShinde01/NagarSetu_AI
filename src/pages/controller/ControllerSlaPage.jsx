@@ -162,6 +162,61 @@ export default function ControllerSlaPage() {
           </table>
         </div>
       </div>
+
+      {/* Breached Queue Table */}
+      <div className="bg-white dark:bg-brand-charcoal rounded-2xl border border-rose-200 dark:border-rose-900/50 shadow-sm dark:shadow-xl overflow-hidden transition-colors">
+        <div className="p-5 border-b border-slate-200 dark:border-slate-800">
+          <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400 font-sans uppercase">
+            SLA Breached Queue ({breachedItems.length} Overdue)
+          </h2>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs font-mono">
+            <thead className="bg-slate-50 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 font-bold uppercase border-b border-slate-200 dark:border-slate-800">
+              <tr>
+                <th className="p-3.5">COMPLAINT ID</th>
+                <th className="p-3.5">TITLE / CATEGORY</th>
+                <th className="p-3.5">WARD & DEPT</th>
+                <th className="p-3.5">PRIORITY</th>
+                <th className="p-3.5">SLA STATUS</th>
+                <th className="p-3.5">ACTION</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              {breachedItems.length === 0 && !loading ? (
+                <tr>
+                  <td colSpan="6" className="p-8 text-center text-slate-500 font-sans">
+                    No breached SLA complaints at this moment.
+                  </td>
+                </tr>
+              ) : (
+                breachedItems.map((item) => (
+                  <tr key={item._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="p-3.5 text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">{item.complaintId}</td>
+                    <td className="p-3.5 font-semibold text-slate-900 dark:text-slate-200">{item.title}</td>
+                    <td className="p-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">{item.wardId?.name || 'Ward Area'}</td>
+                    <td className="p-3.5 whitespace-nowrap">
+                      <span className="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-bold border border-rose-200 dark:border-rose-500/40">
+                        {item.priority}
+                      </span>
+                    </td>
+                    <td className="p-3.5 text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">BREACHED (Escalated)</td>
+                    <td className="p-3.5 whitespace-nowrap">
+                      <button
+                        onClick={() => navigate(`/citizen/complaint/${item.complaintId}`)}
+                        className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded flex items-center gap-1 border border-slate-300 dark:border-slate-700 transition-colors"
+                      >
+                        <Eye className="w-3 h-3 text-rose-500 dark:text-rose-400" /> Case
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

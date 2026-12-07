@@ -126,10 +126,10 @@ export default function WorkerDashboardPage() {
 
               <div className="flex items-center justify-between text-xs font-mono bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                 <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
-                  <MapPin className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" /> Station Road, Prabhag 4, Ichalkaranji
+                  <MapPin className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" /> {wo.complaintId?.location?.address || wo.wardId?.name || 'Station Road, Prabhag 4, Ichalkaranji'}
                 </span>
                 <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold">
-                  <Clock className="w-3.5 h-3.5" /> SLA: 03h 21m Remaining
+                  <Clock className="w-3.5 h-3.5" /> Status: {wo.status}
                 </span>
               </div>
 

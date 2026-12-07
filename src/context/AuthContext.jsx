@@ -6,19 +6,30 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(() => {
-    return DEMO_USERS.find((u) => u.role === ROLES.NAGARSETU_CONTROLLER) || DEMO_USERS[0];
+    const initial = DEMO_USERS.find((u) => u.role === ROLES.NAGARSETU_CONTROLLER) || DEMO_USERS[0];
+    try {
+      localStorage.setItem('nagarsetu_active_actor', JSON.stringify(initial));
+    } catch {}
+    return initial;
   });
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [apiUnavailable, setApiUnavailable] = useState(false);
 
   // Attempt token initialization from REST API
   useEffect(() => {
+    if (typeof window !== 'undefined' && !import.meta.env.VITE_API_BASE_URL) {
+      const host = window.location.hostname;
+      if (host !== 'localhost' && host !== '127.0.0.1' && host !== '') {
+        return;
+      }
+    }
     const token = localStorage.getItem('nagarsetu_auth_token');
     if (token) {
       authService.getMe()
         .then((res) => {
           if (res.data?.user) {
             setCurrentUser(res.data.user);
+            try { localStorage.setItem('nagarsetu_active_actor', JSON.stringify(res.data.user)); } catch {}
             setIsAuthenticated(true);
             setApiUnavailable(false);
           }
@@ -34,11 +45,21 @@ export function AuthProvider({ children }) {
   const loginAsRole = async (role) => {
     const demoUser = DEMO_USERS.find((u) => u.role === role);
     if (demoUser) {
+      try { localStorage.setItem('nagarsetu_active_actor', JSON.stringify(demoUser)); } catch {}
+      if (typeof window !== 'undefined' && !import.meta.env.VITE_API_BASE_URL) {
+        const host = window.location.hostname;
+        if (host !== 'localhost' && host !== '127.0.0.1' && host !== '') {
+          setCurrentUser(demoUser);
+          setIsAuthenticated(true);
+          return true;
+        }
+      }
       try {
         const res = await authService.login(demoUser.email, 'Demo@1234');
         if (res.data?.token) {
           localStorage.setItem('nagarsetu_auth_token', res.data.token);
           setCurrentUser(res.data.user);
+          try { localStorage.setItem('nagarsetu_active_actor', JSON.stringify(res.data.user)); } catch {}
           setIsAuthenticated(true);
           setApiUnavailable(false);
           return true;

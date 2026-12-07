@@ -37,7 +37,7 @@ export default function LoginPage() {
         {/* Branding Header */}
         <div className="relative z-10">
           <div className="flex items-center gap-3.5 mb-2.5">
-            <img src="/assets/nagarsetu-logo.png" alt="NagarSetu AI" className="h-14 w-14 rounded-full object-contain drop-shadow-[0_0_15px_rgba(245,158,11,0.25)]" />
+            <img src="./assets/nagarsetu-logo.png" alt="NagarSetu AI" className="h-14 w-14 rounded-full object-contain drop-shadow-[0_0_15px_rgba(245,158,11,0.25)]" />
             <div>
               <h1 className="text-2xl font-extrabold tracking-wide text-slate-100 font-sans">
                 NAGAR<span className="text-amber-400">SETU</span> <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black ml-1">AI</span>
@@ -75,7 +75,7 @@ export default function LoginPage() {
         <div className="max-w-md w-full mx-auto">
           {/* Mobile Branding Header */}
           <div className="lg:hidden flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
-            <img src="/assets/nagarsetu-logo.png" alt="NagarSetu AI" className="h-10 w-10 rounded-full object-contain drop-shadow-sm" />
+            <img src="./assets/nagarsetu-logo.png" alt="NagarSetu AI" className="h-10 w-10 rounded-full object-contain drop-shadow-sm" />
             <div>
               <h1 className="text-lg font-bold text-slate-100 font-sans">
                 NAGAR<span className="text-amber-400">SETU</span> AI
